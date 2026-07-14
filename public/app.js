@@ -14,6 +14,16 @@ async function loadProducts() {
   renderProducts();
 }
 
+async function loadHeroImage() {
+  const res = await fetch('/api/site-images');
+  const data = await res.json();
+  if (data.hero) {
+    document.getElementById('heroBottle').innerHTML =
+      `<img src="${data.hero}" alt="Essentia" style="width:100%;max-width:320px;border-radius:16px;object-fit:cover;">`;
+  }
+}
+loadHeroImage();
+
 async function checkAuth() {
   const res = await fetch('/api/me');
   const data = await res.json();

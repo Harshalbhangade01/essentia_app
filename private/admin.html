@@ -136,6 +136,18 @@
           <p>Upload or replace each product's photo. JPG, PNG or WEBP, up to 5MB.</p>
         </div>
       </div>
+
+      <div class="panel-card" style="margin-bottom:20px;padding:16px;max-width:280px;">
+        <div style="font-size:14px;font-weight:500;margin-bottom:10px;">Homepage hero photo</div>
+        <div style="aspect-ratio:1/1;background:var(--navy);border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+          <img id="preview-hero" src="" alt="Hero" style="width:100%;height:100%;object-fit:cover;display:none;">
+          <span id="preview-hero-empty" style="color:var(--cream);font-size:12px;">No photo set</span>
+        </div>
+        <input type="file" accept="image/jpeg,image/png,image/webp" id="file-hero" style="display:none;" onchange="uploadHeroImage()">
+        <button class="btn btn-primary" style="width:100%;padding:10px;font-size:12px;" onclick="document.getElementById('file-hero').click()">Change photo</button>
+        <div id="status-hero" style="font-size:12px;margin-top:8px;"></div>
+      </div>
+
       <div class="panel-card">
         <div id="productImageGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;"></div>
       </div>

@@ -17,7 +17,8 @@ const upload = multer({
     destination: (req, file, cb) => cb(null, imagesDir),
     filename: (req, file, cb) => {
       const ext = path.extname(file.originalname).toLowerCase() || '.jpg';
-      cb(null, `${req.params.id}-${Date.now()}${ext}`);
+      const key = req.params.id || 'hero';
+      cb(null, `${key}-${Date.now()}${ext}`);
     }
   }),
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
@@ -173,6 +174,33 @@ app.post('/api/admin/products/:id/image', requireAdmin, (req, res) => {
     db.save(store);
 
     res.json({ id: product.id, image: store.productImages[product.id] });
+  });
+});
+
+// Public: any images the admin has set for site sections (currently just the homepage hero)
+app.get('/api/site-images', (req, res) => {
+  const store = db.load();
+  res.json(store.siteImages);
+});
+
+// Upload/replace the homepage hero image
+app.post('/api/admin/site-images/hero', requireAdmin, (req, res) => {
+  upload.single('image')(req, res, (err) => {
+    if (err) return res.status(400).json({ error: err.message });
+    if (!req.file) return res.status(400).json({ error: 'No image file received' });
+
+    const store = db.load();
+
+    const previous = store.siteImages.hero;
+    if (previous && previous.startsWith('/images/')) {
+      const prevPath = path.join(__dirname, 'public', previous);
+      fs.unlink(prevPath, () => {});
+    }
+
+    store.siteImages.hero = `/images/${req.file.filename}`;
+    db.save(store);
+
+    res.json({ hero: store.siteImages.hero });
   });
 });
 

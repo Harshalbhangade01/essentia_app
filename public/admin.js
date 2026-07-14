@@ -100,6 +100,53 @@ async function renderInventory() {
   `).join('');
 }
 
+async function renderHeroImage() {
+  const res = await fetch('/api/site-images');
+  if (res.status === 401) { window.location.href = 'admin-login.html'; return; }
+  const data = await res.json();
+  const img = document.getElementById('preview-hero');
+  const empty = document.getElementById('preview-hero-empty');
+  if (data.hero) {
+    img.src = data.hero;
+    img.style.display = 'block';
+    empty.style.display = 'none';
+  } else {
+    img.style.display = 'none';
+    empty.style.display = 'block';
+  }
+}
+
+async function uploadHeroImage() {
+  const input = document.getElementById('file-hero');
+  const statusEl = document.getElementById('status-hero');
+  const file = input.files[0];
+  if (!file) return;
+
+  statusEl.textContent = 'Uploading…';
+  statusEl.style.color = 'var(--ink-soft)';
+
+  const formData = new FormData();
+  formData.append('image', file);
+
+  const res = await fetch('/api/admin/site-images/hero', { method: 'POST', body: formData });
+  if (res.status === 401) { window.location.href = 'admin-login.html'; return; }
+  const data = await res.json();
+
+  if (!res.ok) {
+    statusEl.textContent = data.error || 'Upload failed';
+    statusEl.style.color = '#A33';
+    return;
+  }
+
+  const img = document.getElementById('preview-hero');
+  img.src = `${data.hero}?t=${Date.now()}`;
+  img.style.display = 'block';
+  document.getElementById('preview-hero-empty').style.display = 'none';
+  statusEl.textContent = 'Saved ✓';
+  statusEl.style.color = '#2E7D4F';
+  input.value = '';
+}
+
 async function renderProducts() {
   const products = await getJSON('/api/admin/products');
   const grid = document.getElementById('productImageGrid');
@@ -158,3 +205,4 @@ renderOrders();
 renderReports();
 renderInventory();
 renderProducts();
+renderHeroImage();
