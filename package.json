@@ -1,0 +1,17 @@
+{
+  "name": "essentia-website",
+  "version": "1.0.0",
+  "description": "Essentia skincare storefront with AI skin analysis quiz and admin dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^4.19.2",
+    "multer": "^2.2.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

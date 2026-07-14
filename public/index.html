@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Essentia — Intelligent skincare, personal to you</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" fill="none"><path d="M20 4C24 10 24 16 20 20C16 16 16 10 20 4Z" fill="#B18B4C"/><path d="M20 20C24 16 30 16 34 20C30 24 24 24 20 20Z" fill="#B18B4C"/><path d="M20 20C16 24 10 24 6 20C10 16 16 16 20 20Z" fill="#B18B4C"/><path d="M20 20C24 24 24 30 20 36C16 30 16 24 20 20Z" fill="#B18B4C"/></svg>
+      ESSENTIA
+    </div>
+    <div class="nav-links">
+      <a data-nav="view-home" class="active" onclick="goTo('view-home')">Home</a>
+      <a data-nav="view-quiz" onclick="goTo('view-quiz')">Skin quiz</a>
+      <a data-nav="view-upload" onclick="goTo('view-upload')">Analysis</a>
+      <a onclick="goTo('view-home'); document.getElementById('shop').scrollIntoView()">Shop</a>
+    </div>
+    <div class="nav-right">
+      <a id="accountLink" href="login.html" style="font-size:13px;color:var(--ink);text-decoration:none;letter-spacing:0.03em;white-space:nowrap;">Sign in</a>
+      <div class="cart-btn" id="cartToggle">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A2620" stroke-width="1.5"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.8h7.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="21" r="1"/><circle cx="17" cy="21" r="1"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<section id="view-home" class="view active">
+  <div class="wrap hero">
+    <div>
+      <span class="eyebrow">Intelligent skincare. Personal to you.</span>
+      <h1>Skincare that understands you.</h1>
+      <p class="lead">Science-backed formulations designed by experts. Powered by skin intelligence. Made for real results — analyzed from your own photos, not guesswork.</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="goTo('view-quiz')">Start my skin quiz</button>
+        <button class="btn btn-outline" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop the core</button>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="bottle"><svg viewBox="0 0 100 140" width="220"><rect x="30" y="24" width="40" height="96" rx="8" fill="#DCC38C"/><rect x="38" y="6" width="24" height="22" rx="4" fill="#DCC38C"/><ellipse cx="50" cy="6" rx="14" ry="6" fill="#DCC38C" opacity="0.7"/></svg></div>
+      <div class="hero-badge">
+        <span class="num">98%</span>
+        <span class="label">of users saw visible improvement<br>within 6 weeks of consistent use</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="features">
+      <div class="feature">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M9 12a3 3 0 1 1 6 0c0 1.5-3 2-3 4"/></svg></div>
+        <h3>AI-personalized</h3>
+        <p>Your skin is unique. Your skincare should be too.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg></div>
+        <h3>Science-backed</h3>
+        <p>Clinically inspired ingredients and actives.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3c4 4 7 7 7 11a7 7 0 0 1-14 0c0-4 3-7 7-11Z"/></svg></div>
+        <h3>Clean & safe</h3>
+        <p>Paraben free, sulphate free, cruelty free.</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/></svg></div>
+        <h3>Visible results</h3>
+        <p>Real people. Real transformations.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap" id="shop" style="padding-top:96px">
+    <div class="section-head">
+      <span class="eyebrow">The Essentia core</span>
+      <h2>Three steps. One routine.</h2>
+      <p>Shield your skin every morning, repair it while you sleep, and protect today to prevent tomorrow.</p>
+    </div>
+    <div class="core-grid" id="coreGrid"></div>
+  </div>
+</section>
+
+<section id="view-quiz" class="view">
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 40px;text-align:center;max-width:600px">
+      <span class="eyebrow">Skin quiz</span>
+      <h2>Tell us about your skin</h2>
+      <p>Five quick questions so we can point you toward the right routine before we even look at your photos.</p>
+    </div>
+    <div class="quiz-shell">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div id="quizSteps"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-outline" id="quizBack">Back</button>
+        <button class="btn btn-primary" id="quizNext" disabled>Next</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="view-upload" class="view">
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 40px;text-align:center;max-width:600px">
+      <span class="eyebrow">Skin analysis</span>
+      <h2>Upload three photos</h2>
+      <p>Front, left and right, in natural light with no makeup, for the most accurate reading of acne, pigmentation, redness, wrinkles, dark circles and oiliness.</p>
+    </div>
+    <div class="upload-grid">
+      <label class="upload-slot" id="slot-front">
+        <div class="slot-preview"></div>
+        <span class="u-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="u-label">Front face</span>
+        <input type="file" accept="image/*" id="file-front">
+      </label>
+      <label class="upload-slot" id="slot-left">
+        <div class="slot-preview"></div>
+        <span class="u-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="u-label">Left side</span>
+        <input type="file" accept="image/*" id="file-left">
+      </label>
+      <label class="upload-slot" id="slot-right">
+        <div class="slot-preview"></div>
+        <span class="u-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12h14"/></svg></span>
+        <span class="u-label">Right side</span>
+        <input type="file" accept="image/*" id="file-right">
+      </label>
+    </div>
+    <div class="analyze-row">
+      <button class="btn btn-gold" id="analyzeBtn" disabled onclick="runAnalysis()">Analyze my skin</button>
+    </div>
+  </div>
+</section>
+
+<section id="view-results" class="view">
+  <div class="wrap">
+    <div class="section-head" style="margin:0 auto 40px;text-align:center;max-width:600px">
+      <span class="eyebrow">Your skin report</span>
+      <h2>Here is what we found</h2>
+      <p>An estimate across six markers, generated from your photos. This is a preliminary read — for a clinical diagnosis, please consult a dermatologist.</p>
+    </div>
+    <div class="result-grid">
+      <div id="radarChart"></div>
+      <div class="metric-list" id="metricList"></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:80px">
+    <div class="section-head">
+      <span class="eyebrow">Recommended for you</span>
+      <h2>Your personalized routine</h2>
+      <p>Ranked by how closely each product addresses the concerns found in your photos.</p>
+    </div>
+    <div class="core-grid" id="recoGrid"></div>
+  </div>
+</section>
+
+<section id="view-checkout" class="view">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Checkout</span>
+      <h2>Complete your order</h2>
+    </div>
+    <div class="checkout-grid">
+      <form id="checkoutForm">
+        <div class="field-row">
+          <div class="field"><label>First name</label><input name="firstName" required></div>
+          <div class="field"><label>Last name</label><input name="lastName" required></div>
+        </div>
+        <div class="field"><label>Email</label><input name="email" type="email" required></div>
+        <div class="field"><label>Phone</label><input name="phone" type="tel" required></div>
+        <div class="field"><label>Address</label><input name="address" required></div>
+        <div class="field-row">
+          <div class="field"><label>City</label><input name="city" required></div>
+          <div class="field"><label>Pincode</label><input name="pincode" required></div>
+        </div>
+        <div class="field"><label>Payment method</label>
+          <select name="payment" required>
+            <option>UPI</option>
+            <option>Credit / debit card</option>
+            <option>Cash on delivery</option>
+          </select>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Place order</button>
+      </form>
+      <div class="order-summary">
+        <h3 style="font-size:20px;margin-bottom:16px">Order summary</h3>
+        <div id="checkoutLines"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="view-success" class="view">
+  <div class="wrap order-success">
+    <div class="check"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg></div>
+    <h2 style="font-size:32px">Order placed</h2>
+    <p style="color:var(--ink-soft);margin-top:12px">Order <strong id="orderIdText"></strong> is confirmed. A copy of the receipt has been sent to your email.</p>
+    <button class="btn btn-outline" style="margin-top:30px" onclick="goTo('view-home')">Continue shopping</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>ESSENTIA — YOUR SKIN. YOUR DATA. YOUR FORMULA.</div>
+    <div class="foot-links">
+      <span>Skin analysis</span>
+      <span>Personalized recommendation</span>
+      <span>Visible results</span>
+    </div>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 style="font-size:20px">Your cart</h3>
+    <span style="cursor:pointer" id="drawerClose">✕</span>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="sub"><span>Subtotal</span><span id="drawerSubtotal">₹0</span></div>
+    <button class="btn btn-primary btn-block" id="checkoutBtn" disabled>Checkout</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

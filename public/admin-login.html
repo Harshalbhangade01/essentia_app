@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin sign in — Essentia</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  .auth-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--navy);
+    padding: 24px;
+  }
+  .auth-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--cream-light);
+    border-radius: var(--radius);
+    padding: 40px 36px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  .auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Jost', sans-serif;
+    letter-spacing: 0.15em;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--ink);
+  }
+  .auth-sub { font-size: 12px; color: var(--ink-soft); margin-bottom: 24px; }
+  .field { margin-bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 12px; letter-spacing: 0.05em; color: var(--ink-soft); }
+  .field input {
+    padding: 12px 14px; border: 1px solid #E3DCC9; border-radius: 8px; font-family: 'Jost', sans-serif;
+    font-size: 14px; background: white;
+  }
+  .field input:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .auth-error { display: none; background: #FBEAEA; color: #A33; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none"><path d="M20 4C24 10 24 16 20 20C16 16 16 10 20 4Z" fill="#B18B4C"/><path d="M20 20C24 16 30 16 34 20C30 24 24 24 20 20Z" fill="#B18B4C"/><path d="M20 20C16 24 10 24 6 20C10 16 16 16 20 20Z" fill="#B18B4C"/><path d="M20 20C24 24 24 30 20 36C16 30 16 24 20 20Z" fill="#B18B4C"/></svg>
+      ESSENTIA
+    </div>
+    <div class="auth-sub">Admin dashboard sign in</div>
+
+    <div class="auth-error" id="authError"></div>
+
+    <form id="adminLoginForm">
+      <div class="field"><label>Username</label><input name="username" required autofocus></div>
+      <div class="field"><label>Password</label><input name="password" type="password" required></div>
+      <button class="btn btn-primary btn-block" type="submit">Sign in</button>
+    </form>
+  </div>
+</div>
+
+<script>
+document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(e.target);
+  const res = await fetch('/api/admin/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: fd.get('username'), password: fd.get('password') })
+  });
+  const data = await res.json();
+  const errEl = document.getElementById('authError');
+  if (!res.ok) {
+    errEl.textContent = data.error || 'Something went wrong';
+    errEl.style.display = 'block';
+    return;
+  }
+  window.location.href = 'admin.html';
+});
+</script>
+
+</body>
+</html>
